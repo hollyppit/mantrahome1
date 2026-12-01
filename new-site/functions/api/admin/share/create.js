@@ -1,5 +1,5 @@
 // POST /api/admin/share/create : 링크 전송용 임시 공유를 만들고 업로드 URL 발급
-// 요청: { files: [{ name, size, type }] } → { id, expiresAt, uploads: [url] }
+// 요청: { files: [{ name, size, type }], message? } → { id, expiresAt, uploads: [url] }
 import { KEEP_DAYS, cleanupExpired, createShare, newId, signUpload } from '../../../../lib/supabase.js';
 
 const json = (body, status = 200) => Response.json(body, { status });
@@ -19,6 +19,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (files.length > MAX_FILES) return json({ error: `파일은 한 번에 ${MAX_FILES}개까지 가능합니다.` }, 400);
   const big = files.find(f => !(Number(f.size) <= MAX_FILE));
   if (big) return json({ error: `${big.name}: 파일 하나당 5GB까지 올릴 수 있습니다.` }, 400);
+  // 파일 받기 페이지 위쪽에 보여 줄 메시지
+  const message = String(data.message ?? '').trim();
+  if (message.length > 2000) return json({ error: '메시지는 2000자까지 쓸 수 있습니다.' }, 400);
 
   const id = newId();
   const list = files.map((f, i) => {
@@ -31,7 +34,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   try {
     const uploads = await Promise.all(list.map(f => signUpload(env, f.path)));
-    await createShare(env, id, list, expiresAt);
+    await createShare(env, id, list, expiresAt, message || null);
     // 지난 파일 정리는 응답과 별개로
     waitUntil(cleanupExpired(env).catch(err => console.error('정리 실패', err)));
     return json({ id, expiresAt, uploads });

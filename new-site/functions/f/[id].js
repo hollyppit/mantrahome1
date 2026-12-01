@@ -32,6 +32,7 @@ function page(title, body, status = 200) {
   .btn:hover { background:var(--accent); }
   .off { color:var(--muted); font-size:13px; padding-right:12px; }
   .note { margin:16px 0 0; color:var(--muted); font-size:13px; }
+  .msg { margin:0 0 20px; padding:16px 18px; background:var(--soft); border-left:3px solid var(--accent); border-radius:4px 12px 12px 4px; font-size:15px; white-space:pre-wrap; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -68,6 +69,7 @@ export async function onRequestGet({ params, env }) {
   return page('파일 받기', `
     <h1>파일 받기</h1>
     <p class="desc">만트라 스튜디오에서 보낸 파일입니다. ${esc(kDate(share.expires_at))}까지 받을 수 있습니다.</p>
+    ${share.message ? `<p class="msg">${esc(share.message)}</p>` : ''}
     <ul>${items}</ul>
     <p class="note">받기 버튼이 동작하지 않으면 이 페이지를 새로고침해 주세요.</p>`);
 }

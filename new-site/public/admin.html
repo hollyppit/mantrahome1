@@ -127,7 +127,8 @@
     <div id="phoneFields" hidden>
       <label>받는 사람 휴대폰 번호 <span>(여러 명은 쉼표로 구분)</span><input name="phones" placeholder="010-1234-5678" inputmode="tel" autocomplete="tel"></label>
       <label>받는 분 이름 <span>(선택, 비우면 "고객")</span><input name="recipientName" maxlength="30" placeholder="홍길동"></label>
-      <p class="desc" style="margin-top:-6px">파일을 저장소에 올리고 14일 동안 받을 수 있는 링크를 보냅니다.</p>
+      <label>메시지 <span>(선택, 받는 사람이 링크를 열면 파일 목록 위에 보입니다)</span><textarea name="memo" maxlength="2000" placeholder="예) 수정 요청하신 부분 반영했습니다. 2번 파일이 최종본입니다."></textarea></label>
+      <p class="desc" style="margin-top:-6px">파일을 저장소에 올리고 14일 동안 받을 수 있는 링크를 보냅니다. 알림톡·톡톡 문구는 승인된 템플릿 그대로 나갑니다.</p>
     </div>
 
     <label class="drop" id="drop">
@@ -325,6 +326,8 @@
     const json = { 'Content-Type': 'application/json' };
     const share = await api('/api/admin/share/create', JSON.stringify({
       files: files.map(f => ({ name: f.name, size: f.size, type: f.type })),
+      // 이메일은 본문 내용을, 알림톡·톡톡은 메시지 칸을 파일 받기 페이지에 표시
+      message: channel() === 'email' ? mail.text.value : mail.memo.value,
     }), json);
 
     const bars = [...list.querySelectorAll('.prog')];

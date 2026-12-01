@@ -32,10 +32,10 @@ export function newId() {
 
 export const isId = id => /^[A-Za-z0-9]{12}$/.test(id || '');
 
-export async function createShare(env, id, files, expiresAt) {
+export async function createShare(env, id, files, expiresAt, message = null) {
   await call(env, '/rest/v1/file_shares', {
     method: 'POST',
-    body: { id, files, expires_at: expiresAt },
+    body: { id, files, expires_at: expiresAt, message },
     headers: { Prefer: 'return=minimal' },
   });
 }
