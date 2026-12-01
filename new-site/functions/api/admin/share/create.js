@@ -4,7 +4,7 @@ import { KEEP_DAYS, cleanupExpired, createShare, newId, signUpload } from '../..
 
 const json = (body, status = 200) => Response.json(body, { status });
 const MAX_FILES = 20;
-const MAX_FILE = 50 * 1024 * 1024; // Supabase 기본 파일당 한도
+const MAX_FILE = 5 * 1024 * 1024 * 1024; // Supabase 저장소 파일당 한도와 맞출 것
 
 export async function onRequestPost({ request, env, waitUntil }) {
   let data;
@@ -18,7 +18,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!files.length) return json({ error: '보낼 파일을 넣어 주세요.' }, 400);
   if (files.length > MAX_FILES) return json({ error: `파일은 한 번에 ${MAX_FILES}개까지 가능합니다.` }, 400);
   const big = files.find(f => !(Number(f.size) <= MAX_FILE));
-  if (big) return json({ error: `${big.name}: 파일 하나당 50MB까지 올릴 수 있습니다.` }, 400);
+  if (big) return json({ error: `${big.name}: 파일 하나당 5GB까지 올릴 수 있습니다.` }, 400);
 
   const id = newId();
   const list = files.map((f, i) => {

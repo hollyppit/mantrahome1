@@ -45,8 +45,8 @@ Cloudflare 대시보드에서 파일을 끌어다 놓는 방식은 `functions/`�
 | 보내는 방법 | 방식 | 한도 |
 |---|---|---|
 | 이메일 · 파일 첨부 | 메일에 직접 첨부 (Resend) | 한 번에 약 28MB |
-| 이메일 · 다운로드 링크 | Supabase에 올리고 링크 발송 | 파일당 50MB, 20개 |
-| 알림톡 / 네이버 톡톡 | Supabase에 올리고 링크 발송 (Solapi) | 파일당 50MB, 20개 |
+| 이메일 · 다운로드 링크 | Supabase에 올리고 링크 발송 | 파일당 5GB, 20개 (Supabase 저장소 한도도 5GB 이상이어야 함) |
+| 알림톡 / 네이버 톡톡 | Supabase에 올리고 링크 발송 (Solapi) | 파일당 5GB, 20개 (Supabase 저장소 한도도 5GB 이상이어야 함) |
 
 - 링크는 `https://mantrastudio.cc/f/<코드>` 형태이고 **14일** 뒤 막힙니다. 지난 파일은 다음에 파일을 올릴 때 자동으로 지워집니다.
 - 파일은 Supabase `mantrahome1` 프로젝트의 비공개 버킷 `shared-files`, 목록은 `file_shares` 테이블에 있습니다.
